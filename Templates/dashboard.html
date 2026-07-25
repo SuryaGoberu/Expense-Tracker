@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ExpensePro Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat',sans-serif;
+}
+
+:root{
+    --x:50%;
+    --y:50%;
+}
+
+body{
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+    );
+
+    color:white;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    position:relative;
+}
+
+/* MOUSE GLOW */
+
+body::after{
+
+    content:'';
+
+    position:fixed;
+
+    width:350px;
+
+    height:350px;
+
+    left:var(--x);
+
+    top:var(--y);
+
+    transform:translate(-50%,-50%);
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,0,128,0.20),
+        transparent 70%
+    );
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+/* GRID BG */
+
+body::before{
+
+    content:'';
+
+    position:fixed;
+
+    width:200%;
+
+    height:200%;
+
+    background:
+    radial-gradient(circle,#ff008044 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    animation:bgMove 20s linear infinite;
+
+    top:-50%;
+
+    left:-50%;
+
+    z-index:-2;
+}
+
+@keyframes bgMove{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(120px,120px);
+    }
+}
+
+/* PARTICLES */
+
+.particles span{
+
+    position:fixed;
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:#ff4d6d;
+
+    opacity:0.4;
+
+    animation:float 15s linear infinite;
+
+    z-index:-1;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    animation-duration:10s;
+}
+
+.particles span:nth-child(2){
+    left:30%;
+    animation-duration:16s;
+}
+
+.particles span:nth-child(3){
+    left:50%;
+    animation-duration:12s;
+}
+
+.particles span:nth-child(4){
+    left:70%;
+    animation-duration:20s;
+}
+
+.particles span:nth-child(5){
+    left:90%;
+    animation-duration:14s;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-100px);
+    }
+}
+
+/* CONTAINER */
+
+.container{
+
+    width:92%;
+
+    margin:auto;
+
+    padding:30px 0;
+}
+
+/* TOPBAR */
+
+.topbar{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-bottom:20px;
+}
+
+#clock{
+
+    background:rgba(255,255,255,0.08);
+
+    padding:12px 22px;
+
+    border-radius:16px;
+
+    backdrop-filter:blur(10px);
+
+    font-weight:700;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.35);
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:60px;
+}
+
+.logo{
+
+    font-size:42px;
+
+    font-weight:800;
+
+    background:linear-gradient(90deg,#ff006e,#ffd60a);
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+.logout-btn{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff006e,
+        #8338ec
+    );
+
+    font-weight:700;
+
+    transition:0.4s;
+
+    box-shadow:0 8px 25px rgba(255,0,110,0.4);
+}
+
+.logout-btn:hover{
+
+    transform:translateY(-5px);
+}
+
+/* HERO */
+
+.hero{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:40px;
+
+    margin-bottom:50px;
+}
+
+.hero-left h1{
+
+    font-size:72px;
+
+    line-height:1.1;
+
+    font-weight:800;
+}
+
+.hero-left span{
+
+    color:#ffd60a;
+}
+
+.hero-left p{
+
+    margin-top:20px;
+
+    font-size:20px;
+
+    color:#d1d5db;
+
+    line-height:1.8;
+}
+
+.hero-right img{
+
+    width:420px;
+
+    animation:heroFloat 4s ease-in-out infinite;
+}
+
+@keyframes heroFloat{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* CARDS */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+    margin-bottom:40px;
+}
+
+.card{
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    backdrop-filter:blur(15px);
+
+    transition:0.4s;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.35);
+}
+
+.card:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    box-shadow:0 20px 50px rgba(255,0,128,0.35);
+}
+
+.card h2{
+
+    margin-bottom:18px;
+
+    font-size:28px;
+}
+
+.card p{
+
+    font-size:52px;
+
+    font-weight:800;
+}
+
+/* SMART BOX */
+
+.smart-box{
+
+    margin-bottom:35px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff0080,
+        #7928ca
+    );
+
+    padding:22px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    box-shadow:0 0 30px rgba(255,0,128,0.5);
+}
+
+/* ACTIONS */
+
+.actions{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:45px;
+}
+
+.actions a{
+
+    text-decoration:none;
+
+    padding:16px 28px;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff006e,
+        #8338ec
+    );
+
+    color:white;
+
+    font-weight:700;
+
+    transition:0.4s;
+
+    box-shadow:0 8px 25px rgba(255,0,110,0.35);
+}
+
+.actions a:hover{
+
+    transform:translateY(-6px);
+}
+
+/* TABLE */
+
+.table-box{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    margin-bottom:50px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+}
+
+th{
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff006e,
+        #8338ec
+    );
+
+    padding:20px;
+
+    font-size:18px;
+}
+
+td{
+
+    padding:18px;
+
+    text-align:center;
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.08);
+}
+
+tr:hover{
+
+    background:rgba(255,255,255,0.04);
+}
+
+/* DELETE */
+
+.delete-btn{
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    background:#ff4d6d;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.delete-btn:hover{
+
+    transform:scale(1.08);
+
+    background:#ff1744;
+}
+
+/* EDIT */
+
+.edit-btn{
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    background:#06d6a0;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    margin-right:10px;
+}
+
+.edit-btn:hover{
+
+    transform:scale(1.08);
+
+    background:#00b894;
+}
+
+/* CHART */
+
+.chart-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:60px;
+}
+
+.chart-box{
+
+    width:500px;
+
+    height:500px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(14px);
+
+    border-radius:30px;
+
+    padding:30px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.monthly-box{
+
+    width:90%;
+
+    max-width:900px;
+
+    height:500px;
+
+    margin:auto;
+}
+
+.chart-title{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:#ffffff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-left h1{
+        font-size:50px;
+    }
+
+    .hero-right img{
+        width:300px;
+    }
+
+    .chart-box{
+        width:100%;
+        height:400px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="container">
+
+    <div class="topbar">
+
+        <div id="clock"></div>
+
+    </div>
+
+    <div class="navbar">
+
+        <div class="logo">
+            ExpensePro ✨
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+    <div class="hero">
+
+        <div class="hero-left">
+
+            <h1>
+                Future Of <span>Expense</span><br>
+                Management 🚀
+            </h1>
+
+            <p>
+                Track income, manage spending and generate beautiful reports.
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+
+            <img src="https://pngimg.com/uploads/businessman/businessman_PNG656.png">
+
+        </div>
+
+    </div>
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>💰 Total Income</h2>
+
+            <p id="incomeCounter" style="color:#06d6a0;">
+                ₹{{ income }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>💸 Total Expense</h2>
+
+            <p id="expenseCounter" style="color:#ff4d6d;">
+                ₹{{ expense }}
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>📈 Current Balance</h2>
+
+            <p id="balanceCounter" style="color:#ffd60a;">
+                ₹{{ total }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- SMART INSIGHT -->
+
+    <div class="smart-box">
+
+        🧠 {{ insight }}
+
+    </div>
+
+    <!-- ACTIONS -->
+
+    <div class="actions">
+
+        <a href="/add">➕ Add Entry</a>
+
+        <a href="/dashboard?filter=today">📅 Today</a>
+
+        <a href="/dashboard?filter=month">🗓️ This Month</a>
+
+        <a href="/download">📥 Download Report</a>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-box">
+
+        <table>
+
+            <tr>
+
+                <th>Type</th>
+
+                <th>Amount</th>
+
+                <th>Category</th>
+
+                <th>Date</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            {% for row in data %}
+
+            <tr>
+
+                <td>{{ row[2] }}</td>
+
+                <td>₹{{ row[3] }}</td>
+
+                <td>{{ row[4] }}</td>
+
+                <td>{{ row[5] }}</td>
+
+                <td>
+
+                    <a href="/edit/{{ row[0] }}">
+                        <button class="edit-btn">
+                            Edit
+                        </button>
+                    </a>
+
+                    <a href="/delete/{{ row[0] }}">
+                        <button class="delete-btn">
+                            Delete
+                        </button>
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- PIE CHART -->
+
+    <div class="chart-container">
+
+        <div class="chart-box">
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+    </div>
+
+    <<!-- MONTHLY EXPENSE CHART -->
+
+<div class="chart-container">
+
+    <div class="chart-box monthly-box">
+
+        <h2 class="chart-title">
+            📈 Monthly Expense Analytics
+        </h2>
+
+        <canvas id="monthlyChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- CLOCK -->
+
+<script>
+
+function updateClock(){
+
+    const now = new Date();
+
+    const time = now.toLocaleTimeString();
+
+    const date = now.toDateString();
+
+    document.getElementById("clock").innerHTML =
+    `🕒 ${time} | ${date}`;
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+</script>
+
+<!-- MOUSE GLOW -->
+
+<script>
+
+document.addEventListener('mousemove',e=>{
+
+    document.documentElement.style.setProperty(
+        '--x',
+        e.clientX + 'px'
+    );
+
+    document.documentElement.style.setProperty(
+        '--y',
+        e.clientY + 'px'
+    );
+
+});
+
+</script>
+
+<!-- FAST COUNTERS -->
+
+<script>
+
+function animateValue(id,end){
+
+    let obj = document.getElementById(id);
+
+    let current = 0;
+
+    let speed = Math.ceil(end / 40);
+
+    let counter = setInterval(()=>{
+
+        current += speed;
+
+        if(current >= end){
+
+            current = end;
+
+            clearInterval(counter);
+        }
+
+        obj.innerHTML = "₹" + current;
+
+    },20);
+}
+
+animateValue("incomeCounter", {{ income }});
+animateValue("expenseCounter", {{ expense }});
+animateValue("balanceCounter", {{ total }});
+
+</script>
+
+<!-- PIE CHART -->
+
+<script>
+
+const pieCtx =
+document.getElementById('expenseChart');
+
+new Chart(pieCtx,{
+
+    type:'doughnut',
+
+    data:{
+
+        labels:['Income','Expense'],
+
+        datasets:[{
+
+            data:[
+                {{ income }},
+                {{ expense }}
+            ],
+
+            backgroundColor:[
+                '#06d6a0',
+                '#ff4d6d'
+            ],
+
+            borderWidth:0,
+
+            hoverOffset:20
+
+        }]
+    },
+
+    options:{
+
+        responsive:true,
+
+        maintainAspectRatio:false,
+
+        plugins:{
+
+            legend:{
+
+                labels:{
+
+                    color:'white',
+
+                    font:{
+                        size:18
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<!-- MONTHLY CHART -->
+
+<script>
+
+const monthlyCtx =
+document.getElementById('monthlyChart');
+
+new Chart(monthlyCtx, {
+
+    type: 'line',
+
+    data: {
+
+        labels: {{ months | tojson }},
+
+        datasets: [{
+
+            label: 'Monthly Expenses',
+
+            data: {{ monthly_amounts | tojson }},
+
+            borderColor: '#ff006e',
+
+            backgroundColor: 'rgba(255,0,110,0.2)',
+
+            fill: true,
+
+            tension: 0.4,
+
+            pointBackgroundColor: '#ffd60a',
+
+            pointBorderColor: '#ffffff',
+
+            pointRadius: 7,
+
+            pointHoverRadius: 10,
+
+            borderWidth: 4
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                labels: {
+
+                    color: 'white',
+
+                    font: {
+
+                        size: 18,
+
+                        weight: 'bold'
+                    }
+                }
+            }
+        },
+
+        scales: {
+
+            x: {
+
+                ticks: {
+
+                    color: 'white',
+
+                    font: {
+
+                        size: 14
+                    }
+                },
+
+                grid: {
+
+                    color: 'rgba(255,255,255,0.08)'
+                }
+            },
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    color: 'white',
+
+                    font: {
+
+                        size: 14
+                    }
+                },
+
+                grid: {
+
+                    color: 'rgba(255,255,255,0.08)'
+                }
+            }
+        }
+    }
+
+});
+
+</script>
+
+</script>
+
+</body>
+</html>

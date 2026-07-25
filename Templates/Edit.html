@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Edit Transaction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+    );
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:500px;
+
+    height:500px;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,0,128,0.25),
+        transparent 70%
+    );
+
+    top:-150px;
+
+    right:-150px;
+
+    border-radius:50%;
+
+    animation:glowMove 6s infinite alternate;
+}
+
+@keyframes glowMove{
+
+    from{
+        transform:translateY(0px);
+    }
+
+    to{
+        transform:translateY(40px);
+    }
+}
+
+/* FORM BOX */
+
+.form-box{
+
+    width:420px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(15px);
+
+    padding:40px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 15px 45px rgba(0,0,0,0.45);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+
+    text-align:center;
+
+    color:white;
+
+    margin-bottom:30px;
+
+    font-size:36px;
+
+    font-weight:800;
+}
+
+/* INPUTS */
+
+select,
+input{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-bottom:22px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:rgba(255,255,255,0.12);
+
+    color:white;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:0.35s;
+
+    border:2px solid transparent;
+}
+
+/* FIXED OPTION COLORS */
+
+option{
+
+    background:#1e293b;
+
+    color:white;
+}
+
+select:focus,
+input:focus{
+
+    border:
+    2px solid #ff0080;
+
+    box-shadow:
+    0 0 18px rgba(255,0,128,0.45);
+
+    transform:scale(1.02);
+}
+
+input::placeholder{
+
+    color:#d1d5db;
+}
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff006e,
+        #8338ec
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 30px rgba(255,0,110,0.35);
+
+    letter-spacing:0.5px;
+}
+
+/* SHINE EFFECT */
+
+button::before{
+
+    content:'';
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+
+    transition:0.7s;
+}
+
+button:hover::before{
+
+    left:100%;
+}
+
+/* HOVER EFFECT */
+
+button:hover{
+
+    transform:
+    translateY(-5px)
+    scale(1.03);
+
+    box-shadow:
+    0 18px 45px rgba(131,56,236,0.6);
+}
+
+/* CLICK EFFECT */
+
+button:active{
+
+    transform:scale(0.97);
+}
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .form-box{
+
+        width:92%;
+
+        padding:30px;
+    }
+
+    h1{
+
+        font-size:28px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="form-box">
+
+    <h1>Edit Transaction ✨</h1>
+
+    <form method="POST">
+
+        <select name="type" required>
+
+            <option value="Income"
+            {% if transaction[2] == 'Income' %}
+            selected
+            {% endif %}>
+            Income
+            </option>
+
+            <option value="Expense"
+            {% if transaction[2] == 'Expense' %}
+            selected
+            {% endif %}>
+            Expense
+            </option>
+
+        </select>
+
+        <input
+        type="number"
+        name="amount"
+        value="{{ transaction[3] }}"
+        placeholder="Enter Amount"
+        required>
+
+        <input
+        type="text"
+        name="category"
+        value="{{ transaction[4] }}"
+        placeholder="Enter Category"
+        required>
+
+        <button type="submit">
+            Update Transaction 🚀
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

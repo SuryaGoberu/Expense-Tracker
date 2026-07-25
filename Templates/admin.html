@@ -1,0 +1,28 @@
+<h2>Transactions</h2>
+
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>User ID</th>
+    <th>Type</th>
+    <th>Amount</th>
+    <th>Category</th>
+    <th>Action</th>
+</tr>
+
+{% for t in transactions %}
+<tr>
+    <td>{{ t[0] }}</td>
+    <td>{{ t[1] }}</td>
+    <td>{{ t[2] }}</td>
+    <td>{{ t[3] }}</td>
+    <td>{{ t[4] }}</td>
+
+    <td>
+<form action="/admin_delete/{{ t[0] }}" method="POST">
+            <button type="Goo Ahead">Delete</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>

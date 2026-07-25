@@ -1,0 +1,46 @@
+<html>
+<head>
+    <title>Add Entry</title>
+</head>
+
+<body>
+
+<h2>Add Transaction</h2>
+
+<form method="post">
+
+    <label>Type:</label>
+    <select name="type" required>
+
+    <option value="income">
+        Income
+    </option>
+
+    <option value="expense">
+        Expense
+    </option>
+
+</select>
+
+    <br><br>
+
+    <label>Amount:</label>
+    <input type="number" name="amount" required>
+
+    <br><br>
+
+    <label>Category:</label>
+    <input type="text" name="category" required>
+
+    <br><br>
+
+    <button type="submit">Add</button>
+
+</form>
+
+<br><br>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>
